@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://dxh5vt214papn"]
+
+[ext_resource type="Script" uid="uid://cm8xdvgqpp4hp" path="res://Scripts/mask_menu.gd" id="1_uwy2e"]
+[ext_resource type="Texture2D" uid="uid://bvxiddmdb56ed" path="res://adrien-olichon-_GH9LwhlSO4-unsplash.jpg" id="2_ohq0m"]
+[ext_resource type="Texture2D" uid="uid://dw55hjjcjbjiy" path="res://Assets/Sprites/Masks/mask_3.png" id="3_l8efc"]
+[ext_resource type="FontFile" uid="uid://bmo75jira52o1" path="res://KiwiSoda.ttf" id="3_vcfht"]
+[ext_resource type="Texture2D" uid="uid://bx87kcbxoyb1d" path="res://Assets/Sprites/Masks/mask_5.png" id="4_ohq0m"]
+[ext_resource type="Texture2D" uid="uid://damodqfmdwc4i" path="res://Assets/Sprites/Masks/mask_6.png" id="4_vcfht"]
+[ext_resource type="Texture2D" uid="uid://dtm40cqatfgdv" path="res://Assets/Sprites/Masks/mexican/lucha_mask_9.png" id="5_vcfht"]
+[ext_resource type="Texture2D" uid="uid://bl6tkcitcxoxb" path="res://Assets/Sprites/Masks/mexican/lucha_mask_3.png" id="6_nd38t"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nd38t"]
+texture = ExtResource("2_ohq0m")
+modulate_color = Color(0.96024394, 0.23944996, 0.96024394, 1)
+
+[node name="mask_menu" type="Control" unique_id=377153841]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uwy2e")
+
+[node name="Panel" type="Panel" parent="." unique_id=1258162080]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_nd38t")
+
+[node name="Title" type="Label" parent="Panel" unique_id=1336510173]
+layout_mode = 0
+offset_top = 33.0
+offset_right = 1152.0
+offset_bottom = 129.0
+theme_override_colors/font_color = Color(0.5294118, 0.003921569, 0.69803923, 1)
+theme_override_colors/font_shadow_color = Color(1.8939542, 0, 2.029504, 0.8392157)
+theme_override_constants/shadow_offset_x = 2
+theme_override_fonts/font = ExtResource("3_vcfht")
+theme_override_font_sizes/font_size = 120
+text = "Choose your mask"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Mask1" type="Button" parent="Panel" unique_id=725155752]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = 229.0
+offset_top = 227.0
+offset_right = 326.0
+offset_bottom = 303.0
+focus_neighbor_left = NodePath("../Back")
+
+[node name="Mask2" type="Button" parent="Panel" unique_id=828754735]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = 330.0
+offset_top = 399.0
+offset_right = 416.0
+offset_bottom = 505.0
+
+[node name="Mask3" type="Button" parent="Panel" unique_id=638778257]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = 520.0
+offset_top = 254.0
+offset_right = 644.0
+offset_bottom = 350.0
+
+[node name="Mask4" type="Button" parent="Panel" unique_id=1795672402]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = 716.0
+offset_top = 381.0
+offset_right = 802.0
+offset_bottom = 506.0
+
+[node name="Mask5" type="Button" parent="Panel" unique_id=240042582]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = 934.0
+offset_top = 233.0
+offset_right = 1020.0
+offset_bottom = 346.0
+focus_neighbor_right = NodePath("../Mask1")
+
+[node name="Back" type="Button" parent="Panel" unique_id=1954027450]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = 81.0
+offset_top = 521.0
+offset_right = 167.0
+offset_bottom = 593.0
+focus_neighbor_left = NodePath("../Mask1")
+focus_neighbor_right = NodePath("../Mask1")
+theme_override_font_sizes/font_size = 23
+text = "Back"
+
+[node name="InfoLabel" type="Label" parent="Panel" unique_id=1027716367]
+visible = false
+visibility_layer = 529
+custom_minimum_size = Vector2(220, 90)
+layout_mode = 0
+offset_left = 457.0
+offset_top = 527.0
+offset_right = 677.0
+offset_bottom = 617.0
+text = "avfsbvfdb"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="." unique_id=941207814]
+oversampling_override = 1.0
+position = Vector2i(0, 36)
+
+[node name="Mask2" type="Sprite2D" parent="." unique_id=1671085877]
+position = Vector2(281.00003, 252.00003)
+scale = Vector2(0.21627563, 0.31231672)
+texture = ExtResource("4_vcfht")
+
+[node name="Mask3" type="Sprite2D" parent="." unique_id=813166313]
+position = Vector2(596, 269)
+scale = Vector2(0.2881232, 0.31158358)
+texture = ExtResource("3_l8efc")
+
+[node name="Mask5" type="Sprite2D" parent="." unique_id=1916585673]
+position = Vector2(972.99994, 295)
+scale = Vector2(0.23240472, 0.26392964)
+texture = ExtResource("4_ohq0m")
+
+[node name="LuchaMask9" type="Sprite2D" parent="." unique_id=1698395322]
+position = Vector2(388, 470.00003)
+scale = Vector2(0.20527859, 0.21554253)
+texture = ExtResource("5_vcfht")
+
+[node name="LuchaMask3" type="Sprite2D" parent="." unique_id=188348063]
+position = Vector2(778, 430.99997)
+scale = Vector2(0.2639296, 0.24926686)
+texture = ExtResource("6_nd38t")
+
+[connection signal="pressed" from="Panel/Back" to="." method="_on_back_pressed"]

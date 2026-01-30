@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://155xx7s6y6ta"]
+
+[ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://co6ub37ujgp7h" path="res://Scripts/camera_2d.gd" id="3_8gbba"]
+[ext_resource type="Script" uid="uid://dmgisnwcx6b33" path="res://Scripts/spawner.gd" id="3_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://wu4b35ktx14h" path="res://Assets/Sprites/craftpix-net-314143-free-industrial-zone-tileset-pixel-art/1 Tiles/IndustrialTile_55.png" id="3_kry3j"]
+[ext_resource type="PackedScene" uid="uid://cugbu4w0rbbx5" path="res://platform.tscn" id="5_21xkr"]
+[ext_resource type="PackedScene" uid="uid://2oqfqxx5b61g" path="res://enemy.tscn" id="5_kry3j"]
+[ext_resource type="PackedScene" uid="uid://4pqund3nukl7" path="res://node_2d.tscn" id="6_21xkr"]
+[ext_resource type="Texture2D" uid="uid://b0f1ni7jegwwv" path="res://Assets/Sprites/craftpix-net-314143-free-industrial-zone-tileset-pixel-art/2 Background/Background.png" id="8_344ge"]
+[ext_resource type="Script" uid="uid://o7tq06m4mcnq" path="res://Scripts/parallax_background.gd" id="8_ynf5e"]
+[ext_resource type="Script" uid="uid://lr4fg74d4fua" path="res://Scripts/sprite_2d.gd" id="10_hptm8"]
+[ext_resource type="Script" uid="uid://botu3b5wg65dr" path="res://Scripts/hud_layer.gd" id="11_6iyac"]
+[ext_resource type="Script" uid="uid://h48d7rdjl7hx" path="res://Scenes/score_label.gd" id="12_fdnlq"]
+
+[sub_resource type="TileSet" id="TileSet_bo1nx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bo1nx"]
+size = Vector2(32.958633, 28.39437)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_21xkr"]
+texture = ExtResource("3_kry3j")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_6bp64"]
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_21xkr")
+
+[node name="Main" type="Node2D" unique_id=402029246]
+position = Vector2(2, 0)
+
+[node name="Player" parent="." unique_id=576410259 instance=ExtResource("1_jjgbg")]
+position = Vector2(30, 34)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=895339280]
+position = Vector2(578, 324)
+script = ExtResource("3_8gbba")
+
+[node name="TileMap" type="TileMap" parent="." unique_id=1054606380]
+tile_set = SubResource("TileSet_bo1nx")
+format = 2
+
+[node name="floor_body" type="StaticBody2D" parent="." unique_id=533440437]
+position = Vector2(4, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="floor_body" unique_id=247476608]
+position = Vector2(180.00002, 90)
+scale = Vector2(10.953125, 2.21875)
+shape = SubResource("RectangleShape2D_bo1nx")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="floor_body" unique_id=1905505402]
+tile_set = SubResource("TileSet_6bp64")
+
+[node name="IndustrialTile55" type="Sprite2D" parent="floor_body" unique_id=562407151]
+position = Vector2(178, 91.5)
+scale = Vector2(11.375, 1.9687501)
+texture = ExtResource("3_kry3j")
+
+[node name="Spawner" type="Node2D" parent="." unique_id=1595239859]
+script = ExtResource("3_jjvhh")
+platform = ExtResource("5_21xkr")
+enemy = ExtResource("5_kry3j")
+
+[node name="Enemy" parent="Spawner" unique_id=934409855 instance=ExtResource("5_kry3j")]
+position = Vector2(289, -31)
+
+[node name="Node2D" parent="Spawner" unique_id=783647307 instance=ExtResource("6_21xkr")]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=2070208705]
+script = ExtResource("8_ynf5e")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1928826894]
+motion_scale = Vector2(0, 0)
+motion_mirroring = Vector2(0, 1080)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=1844622282]
+texture = ExtResource("8_344ge")
+centered = false
+script = ExtResource("10_hptm8")
+
+[node name="HUDLayer" type="CanvasLayer" parent="." unique_id=340058786]
+script = ExtResource("11_6iyac")
+
+[node name="ScoreLabel" type="Label" parent="HUDLayer" unique_id=557009840]
+offset_left = 14.0
+offset_top = -1.0
+offset_right = 62.0
+offset_bottom = 22.0
+text = "Score:"
+script = ExtResource("12_fdnlq")

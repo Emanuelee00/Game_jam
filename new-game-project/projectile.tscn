@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dc1h72qy67w3g"]
+
+[ext_resource type="Script" uid="uid://ba1ke8cp8js4r" path="res://projectile.gd" id="1_a85iw"]
+[ext_resource type="Texture2D" uid="uid://b4s5liuyr8qha" path="res://Assets/Sprites/craftpix-net-314143-free-industrial-zone-tileset-pixel-art/3 Objects/Box1.png" id="2_qxf0c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qxf0c"]
+size = Vector2(28, 23)
+
+[node name="projectile" type="Area2D" unique_id=1839531645]
+position = Vector2(1, 2)
+script = ExtResource("1_a85iw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=814330710]
+position = Vector2(59, 40)
+texture = ExtResource("2_qxf0c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=966366934]
+position = Vector2(58, 46)
+shape = SubResource("RectangleShape2D_qxf0c")
