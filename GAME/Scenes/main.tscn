@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://155xx7s6y6ta"]
+
+[ext_resource type="PackedScene" uid="uid://bf82xhk0siorm" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://80kl10p8d3vr" path="res://Scripts/player.gd" id="2_21xkr"]
+[ext_resource type="PackedScene" uid="uid://dtclgpudk4ih3" path="res://Scenes/bullet.tscn" id="3_6bp64"]
+[ext_resource type="Script" uid="uid://co6ub37ujgp7h" path="res://Scripts/camera_2d.gd" id="3_8gbba"]
+[ext_resource type="Texture2D" uid="uid://wu4b35ktx14h" path="res://Assets/Sprites/craftpix-net-314143-free-industrial-zone-tileset-pixel-art/1 Tiles/IndustrialTile_55.png" id="3_kry3j"]
+[ext_resource type="PackedScene" uid="uid://dg58mwynuuaea" path="res://Scenes/bullet_special.tscn" id="4_344ge"]
+[ext_resource type="Script" uid="uid://botu3b5wg65dr" path="res://Scripts/hud_layer.gd" id="11_6iyac"]
+[ext_resource type="Script" uid="uid://h48d7rdjl7hx" path="res://Scripts/score_label.gd" id="12_fdnlq"]
+
+[sub_resource type="TileSet" id="TileSet_bo1nx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bo1nx"]
+size = Vector2(32.958633, 28.39437)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_21xkr"]
+texture = ExtResource("3_kry3j")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_6bp64"]
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_21xkr")
+
+[node name="Main" type="Node2D" unique_id=402029246]
+position = Vector2(2, 0)
+
+[node name="Player" parent="." unique_id=576410259 instance=ExtResource("1_jjgbg")]
+position = Vector2(57, 186)
+script = ExtResource("2_21xkr")
+projectile_scene = ExtResource("3_6bp64")
+special_projectile_scene = ExtResource("4_344ge")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=895339280]
+position = Vector2(578, 324)
+script = ExtResource("3_8gbba")
+
+[node name="TileMap" type="TileMap" parent="." unique_id=1054606380]
+tile_set = SubResource("TileSet_bo1nx")
+format = 2
+
+[node name="floor_body" type="StaticBody2D" parent="." unique_id=533440437]
+position = Vector2(4, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="floor_body" unique_id=247476608]
+position = Vector2(179, 246)
+scale = Vector2(10.953125, 2.21875)
+shape = SubResource("RectangleShape2D_bo1nx")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="floor_body" unique_id=1905505402]
+tile_set = SubResource("TileSet_6bp64")
+
+[node name="IndustrialTile55" type="Sprite2D" parent="floor_body" unique_id=562407151]
+position = Vector2(179, 248)
+scale = Vector2(11.375, 1.9687501)
+texture = ExtResource("3_kry3j")
+
+[node name="HUDLayer" type="CanvasLayer" parent="." unique_id=340058786]
+script = ExtResource("11_6iyac")
+
+[node name="ScoreLabel" type="Label" parent="HUDLayer" unique_id=557009840]
+offset_left = 101.0
+offset_top = 43.0
+offset_right = 149.0
+offset_bottom = 66.0
+text = "Score:"
+script = ExtResource("12_fdnlq")

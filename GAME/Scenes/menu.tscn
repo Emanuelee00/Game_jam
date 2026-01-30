@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://cvkvtb25je5tc"]
+
+[ext_resource type="Script" uid="uid://b6avpqngxc0bg" path="res://Scripts/menu.gd" id="1_1rerr"]
+[ext_resource type="Texture2D" uid="uid://xctcxw6tyar2" path="res://viktor-talashuk-qY6_2Qk0CiU-unsplash.jpg" id="2_xhh6f"]
+[ext_resource type="FontFile" uid="uid://bmo75jira52o1" path="res://KiwiSoda.ttf" id="3_cayip"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xhh6f"]
+texture = ExtResource("2_xhh6f")
+modulate_color = Color(1.0413129, 1.0413129, 1.0413129, 1)
+
+[node name="Menu" type="Control" unique_id=582170618]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 3
+anchor_left = 0.018000001
+anchor_top = 0.003
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.736002
+offset_top = 0.055999994
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.0
+script = ExtResource("1_1rerr")
+
+[node name="Panel" type="Panel" parent="." unique_id=1487243125]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_xhh6f")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=527235400]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -303.0
+offset_right = 303.0
+offset_bottom = 222.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 26
+
+[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=1268918557]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+localize_numeral_system = false
+focus_neighbor_top = NodePath("../QuitButton")
+theme_override_font_sizes/font_size = 30
+text = "Start"
+
+[node name="OptionButton" type="Button" parent="VBoxContainer" unique_id=2085567781]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Option"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=420756395]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../StartButton")
+theme_override_font_sizes/font_size = 30
+text = "Quit"
+
+[node name="Label" type="Label" parent="." unique_id=1666628469]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -288.0
+offset_top = -225.0
+offset_right = 288.0
+offset_bottom = -41.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.16382542, 0.12841752, 0.015252801, 1)
+theme_override_colors/font_shadow_color = Color(0.47246513, 0.35265476, 0.09221942, 0.972549)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 5
+theme_override_fonts/font = ExtResource("3_cayip")
+theme_override_font_sizes/font_size = 120
+text = "Mask Game"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/OptionButton" to="." method="_on_option_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

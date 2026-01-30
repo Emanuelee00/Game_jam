@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dg58mwynuuaea"]
+
+[ext_resource type="Texture2D" uid="uid://cwvv8vx00rbkw" path="res://britney/6a084ebe-9a48-45cb-b282-5f39e751e8b7-Photoroom.png" id="1_jfba2"]
+[ext_resource type="Script" uid="uid://0pbj6xiyfx7l" path="res://Scenes/bullet_special.gd" id="1_roxhn"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hoff4"]
+radius = 23.0
+height = 248.0
+
+[node name="bullet_special" type="Area2D" unique_id=961408188]
+position = Vector2(1, -2)
+script = ExtResource("1_roxhn")
+lifetime = 100.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1762576425]
+position = Vector2(44, 19)
+rotation = 0.5235988
+scale = Vector2(0.40248764, 0.3321069)
+texture = ExtResource("1_jfba2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2058427487]
+position = Vector2(34, -3)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_hoff4")
